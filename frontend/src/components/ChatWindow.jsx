@@ -99,7 +99,7 @@ export default function ChatWindow({
         <div ref={bottomRef} />
       </div>
 
-      {/* ── FREE CHAT INPUT — appears after assessment is done ── */}
+      {/* FREE CHAT INPUT appears after assessment is done */}
       {finished && (
         <div className="px-4 py-4 border-t border-gray-800 bg-gray-900/30">
           {/* Quick prompt suggestions */}

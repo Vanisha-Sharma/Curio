@@ -37,7 +37,7 @@ export default function MessageBubble({ message }) {
     );
   }
 
-  // AI chat reply — purple accent, supports line breaks and bullet points
+  // AI chat reply purple accent, supports line breaks and bullet points
   if (sender === "ai") {
     return (
       <div className="flex items-start gap-3">

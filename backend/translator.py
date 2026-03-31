@@ -3,19 +3,13 @@ from google import genai
 import os
 from dotenv import load_dotenv
 
-# ─────────────────────────────────────────────────────────────
 # Load environment variables
-# ─────────────────────────────────────────────────────────────
 load_dotenv()
 
-# ─────────────────────────────────────────────────────────────
 # Initialize Gemini client
-# ─────────────────────────────────────────────────────────────
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-# ─────────────────────────────────────────────────────────────
 # Language code → proper name
-# ─────────────────────────────────────────────────────────────
 LANGUAGE_NAMES = {
     "en": "English",
     "hi": "Hindi",
@@ -25,15 +19,11 @@ LANGUAGE_NAMES = {
     "ko": "Korean",
 }
 
-# ─────────────────────────────────────────────────────────────
-# 🔥 CACHE (VERY IMPORTANT - prevents quota exhaustion)
-# ─────────────────────────────────────────────────────────────
+#CACHE (VERY IMPORTANT - prevents quota exhaustion)
 translation_cache = {}
 
 
-# ─────────────────────────────────────────────────────────────
 # TEXT TRANSLATION (Hybrid - Optimized)
-# ─────────────────────────────────────────────────────────────
 def translate_text(text: str, target_lang: str) -> str:
 
     if not text or target_lang == "en":
@@ -114,9 +104,7 @@ Translation only (no explanations):"""
             return text
 
 
-# ─────────────────────────────────────────────────────────────
 # TRANSLATE QUESTION
-# ─────────────────────────────────────────────────────────────
 def translate_question(question: dict, target_lang: str) -> dict:
     if target_lang == "en":
         return question
@@ -131,9 +119,7 @@ def translate_question(question: dict, target_lang: str) -> dict:
         return question
 
 
-# ─────────────────────────────────────────────────────────────
 # TRANSLATE RESULT
-# ─────────────────────────────────────────────────────────────
 def translate_recommendation(result: dict, target_lang: str) -> dict:
     if target_lang == "en":
         return result
