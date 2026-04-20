@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 
-const LANGUAGES = ["English", "Hindi", "Marathi", "Gujarati", "Japanese", "Korean"];
+const LANGUAGES = ["English", "Hindi", "Marathi"];
 
 const RIASEC_LABELS = {
   R: "Realistic",
@@ -52,9 +52,6 @@ export default function Sidebar({ language, setLanguage, onStart, onReset, start
               {lang === "English" && "🇬🇧 English (English)"}
               {lang === "Hindi" && "🇮🇳 हिंदी (Hindi)"}
               {lang === "Marathi" && "🇮🇳 मराठी (Marathi)"}
-              {lang === "Gujarati" && "🇮🇳 ગુજરાતી (Gujarati)"}
-              {lang === "Japanese" && "🇯🇵 日本語 (Japanese)"}
-              {lang === "Korean" && "🇰🇷 한국어 (Korean)"}
             </button>
           ))}
         </div>
@@ -65,7 +62,7 @@ export default function Sidebar({ language, setLanguage, onStart, onReset, start
         <p className="text-xs text-gray-500 uppercase tracking-widest mb-2 font-medium">About</p>
         <p className="text-xs text-gray-400 leading-relaxed">
           Based on Holland's <span className="text-indigo-400 font-medium">RIASEC</span> framework.
-          18 questions · 6 languages · personalised stream & career recommendations.
+          18 questions · 3 languages · personalised stream & career recommendations.
         </p>
       </div>
 
